@@ -1,45 +1,9 @@
+# BMI Record System
+
 ## 專案介紹
 
-本專案是一套 BMI 紀錄系統。
+BMI Record System 是一個使用 **HTML、CSS、JavaScript、Node.js、Express** 與 **SQLite** 開發的 BMI 紀錄系統。
 
-使用者輸入身高與體重後，系統會：
+使用者輸入身高與體重後，系統會自動計算 BMI，並將每次的身高、體重、BMI 數值與紀錄時間儲存至 SQLite 資料庫，同時同步更新至 Excel 報表，方便後續進行資料整理與分析。
 
-- 計算 BMI
-- 將資料寫入 SQLite 資料庫
-- 自動同步至 Excel 報表
-- 保存每次紀錄時間
-
-Excel 可進一步利用樞紐分析、圖表、Power Query 等功能進行資料分析。
-
-## 系統流程
-
-```mermaid
-flowchart LR
-
-A[使用者輸入] --> B[BMIcalculate.js]
-
-B --> C[Node.js API]
-
-C --> D[(SQLite)]
-
-D --> E[exportExcel.js]
-
-E --> F[Excel 報表]
-
-
-GitHub 可以直接顯示流程圖。
-
----
-
-# 4. 使用技術
-
-```md
-## 使用技術
-
-- HTML5
-- CSS3
-- JavaScript (ES6)
-- Node.js
-- Express
-- SQLite (better-sqlite3)
-- ExcelJS
+本專案主要練習前後端資料傳輸、SQLite 資料庫操作、REST API 建立，以及 Excel 自動化資料同步等技術。
