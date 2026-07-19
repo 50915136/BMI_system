@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!-- 設定網頁在不同裝置上的顯示比例 -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!--utf-8支援中文、英文及多國語言文字，避免中文顯示亂碼-->
+        <meta charset="utf-8" />
+        <!-- 載入CSS樣式檔案 -->
+        <!--
+        目前無CSS設計
+        <link rel="stylesheet" type="text/css" href="/CSS/BMI.css">-->
+        <title>BMI計算器</title>
+    </head>
+    <body >
+        <!-- 身高與體重輸入框 -->
+        <input type="number" id="height" placeholder="身高(cm)">
+        <input type="number" id="weight" placeholder="體重(kg)">
+
+        <!-- BMI計算按鈕
+            使用者點擊後：觸發BMIcalculate.js中的calcBMI()
+        -->
+        <button type="button" id="BMICount">計算</button>
+
+        <!-- BMI結果顯示區域 -->
+        <p id="result"></p>
+        
+        <!-- 載入JavaScript程式 -->
+        <script type="module" src="/JS/BMIcalculate.js"></script>
+    </body>
+</html>
+
+
