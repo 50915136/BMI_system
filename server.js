@@ -57,14 +57,12 @@ app.post("/api/bmi",async(req,res)=>{
         // 從前端送來的JSON資料中取得欄位
         const {
             height,
-            weight,
-            bmi
+            weight
         } = req.body;
         // 檢查前端傳送資料是否完整
         if(
-            height === undefined ||
-            weight === undefined ||
-            bmi === undefined
+            height == null ||
+            weight == null 
         )
         {
             return res.status(400).json({
@@ -72,10 +70,31 @@ app.post("/api/bmi",async(req,res)=>{
                 message:"資料不完整"
             });
         }
+        const heightNum = Number(height);
+        const weightNum = Number(weight);
+        if(!Number.isFinite(heightNum) || !Number.isFinite(weightNum))
+        {
+            return res.status(400).json({message:"身高與體重必須是數字"});
+        }
+        if(heightNum <= 0 || weightNum <= 0)
+        {
+            return res.status(400).json({message:"身高與體重必須大於0"});
+        }
+        if(heightNum < 50 || heightNum > 250)
+        {
+            return res.status(400).json({message:"身高必須介於50到250公分"});
+        }
+        if(weightNum < 2 || weightNum > 300)
+        {
+            return res.status(400).json({message:"體重必須介於2到300公斤"});
+        }
+
+        const bmi = Number((weightNum / ((heightNum / 100) ** 2)).toFixed(2));
+
         // 將BMI資料新增至SQLite資料表
         const result = insertBMI.run(
-            height,
-            weight,
+            heightNum,
+            weightNum,
             bmi
         );
         // 根據剛剛新增的ID

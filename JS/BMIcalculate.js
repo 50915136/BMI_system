@@ -58,8 +58,7 @@ function calcBMI()
         body:JSON.stringify(
         {
             height:height,
-            weight:weight,
-            bmi:bmiValue
+            weight:weight
         })
     })
 
@@ -67,7 +66,14 @@ function calcBMI()
     // 接收後端HTTP回應
     .then(response=>
     {
-        return response.json();
+        return response.json().then(data =>
+    {
+        if(!response.ok)
+        {
+            throw new Error(data.message);
+        }
+        return data;
+    });
     })
 
     // 第二個.then()
@@ -98,7 +104,7 @@ function calcBMI()
         `
         BMI：${bmiValue}
         <br>
-        資料紀錄失敗
+        ${error.message}
         `;
     });
 }
